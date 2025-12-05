@@ -1,0 +1,11 @@
+Sí, el flujo está diseñado para que, una vez que un pedido es realizado por un cliente y el pago es exitoso:
+
+1.  El sistema **designa automáticamente** al primer conductor `DISPONIBLE` encontrado en la lista de conductores.
+2.  El estado de este conductor se actualiza a `OCUPADO`.
+3.  La orden se crea con el `conductoraId` de este conductor asignado.
+
+**Desde la perspectiva del conductor:**
+*   Cuando ese conductor inicie sesión en su panel (`/dashboard/conductor`), verá el nuevo pedido listado en su sección "Mis Entregas", ya que `misOrdenes` filtra los pedidos por su `conductoraId`.
+*   Podrá hacer clic en el pedido, ver la línea de tiempo de entrega, actualizar su estado (lo que a su vez actualizará la línea de tiempo para el cliente) y chatear tanto con el cliente como con el agricultor involucrados en ese pedido.
+
+Así, el flujo de "designación" del conductor está integrado en el proceso de pago. Si no hay conductores `DISPONIBLE`s en el momento de la compra, el `conductoraId` de la orden quedará indefinido hasta que un administrador lo asigne manualmente o un conductor acepte el pedido (funcionalidad que no está implementada en esta simulación).
